@@ -1,4 +1,4 @@
-# Ganga Nilayam | గంగా నిలయం
+# ShivaGanga Nilayam | గంగా నిలయం
 
 An interactive 3D walkthrough of a house that is still being built: open parking on the ground, two floors and a terrace.
 
