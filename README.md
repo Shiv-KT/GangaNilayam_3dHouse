@@ -2,6 +2,8 @@
 
 An interactive 3D walkthrough of a house that is still being built: open parking on the ground, two floors and a terrace.
 
+https://shiv-kt.github.io/GangaNilayam_3dHouse/index.html - interactive 'HTML demo' link
+
 This is a concept model. Some sizes are estimates, and nothing in it is a structural design.
 
 ## Open it
