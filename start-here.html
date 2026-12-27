@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Ganga Nilayam</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#fff6e6;--soft:#c9cfe4;--gold:#ffc45c;--ink:#17223f;--line:rgba(255,246,230,.22)}
+*{box-sizing:border-box}
+html{background:#141d38}
+body{margin:0;min-height:100svh;color:var(--ivory);font:18px/1.5 Mukta,"Segoe UI",system-ui,sans-serif;overflow-x:hidden;
+ background:radial-gradient(75vmax 52vmax at 74% 92%,#f0a071 0,#b87384 32%,rgba(91,84,133,.55) 58%,transparent 78%),linear-gradient(#131c37,#2c3866 62%,#4a4c7c);background-attachment:fixed}
+main{display:grid;grid-template-columns:minmax(330px,440px) 1fr;min-height:100svh;max-width:1680px;margin:auto;padding:0 clamp(20px,4vw,72px);gap:8px;align-items:center}
+h1{font-weight:800;font-size:clamp(46px,5.5vw,82px);line-height:.98;letter-spacing:-.025em;margin:0 0 20px;text-wrap:balance}
+.lead{font-size:21px;line-height:1.42;color:var(--soft);margin:0 0 30px;max-width:22em}
+.go{display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:4px 30px 0;border-radius:14px;background:var(--gold);color:var(--ink);font-weight:800;font-size:21px;text-decoration:none;box-shadow:0 0 0 0 rgba(255,196,92,.5),0 14px 40px rgba(255,176,72,.28);transition:transform .2s,background .2s}
+.go:hover{background:#ffd27f;transform:translateY(-2px)}.go svg{transition:transform .25s;margin-top:-4px}.go:hover svg{transform:translateX(5px)}
+.go:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#levels{margin:40px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+#levels li{border-bottom:1px solid var(--line)}
+#levels button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:9px 12px 7px 20px;position:relative;font-weight:500;color:var(--ivory);transition:background .2s}
+#levels button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+#levels button::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:5px;border-radius:3px;background:var(--line);transition:background .2s}
+#levels button:hover{background:rgba(255,246,230,.07)}
+#levels [aria-pressed=true]::before{background:var(--gold)}
+#levels small{display:grid;grid-template-rows:0fr;font-size:16px;font-weight:400;line-height:1.4;color:var(--soft);transition:grid-template-rows .35s}
+#levels small span{overflow:hidden}
+#levels [aria-pressed=true] small{grid-template-rows:1fr}
+.note{font-size:15px;line-height:1.45;color:var(--soft);margin:20px 0 0;max-width:27em}
+#stage{height:min(100svh,1050px);min-height:460px;position:relative;transition:transform .75s cubic-bezier(.6,0,.9,.4),opacity .6s .15s}
+#house{width:100%;height:100%;display:block;overflow:visible}
+#zoom{pointer-events:none}
+.lv{transition:transform .8s cubic-bezier(.3,.85,.3,1),opacity .45s;cursor:pointer;pointer-events:auto}
+.up{opacity:0;pointer-events:none}
+.glass{fill:#6f86a8;stroke:#6f86a8;stroke-width:.1px;transition:fill .5s,stroke .5s}.lit .glass{fill:#ffd88c;stroke:#ffd88c}
+.glow{opacity:0;transition:opacity 1.1s}.lit .glow{opacity:1}
+.tx{opacity:0;transition:opacity .35s;pointer-events:none;font:500 2.1px Mukta,"Segoe UI",sans-serif;fill:#17223f;stroke:#fff6e6;stroke-width:.85px;stroke-linejoin:round;paint-order:stroke;text-anchor:middle}.tx.on{opacity:1;transition-delay:.35s}
+.in #stage{transform:scale(2.6);opacity:0}.in .txt{opacity:0;transition:opacity .4s}
+@media(max-width:900px){body{background:radial-gradient(85vw 62vw at 62% 54%,#d98d74 0,rgba(150,98,128,.75) 38%,transparent 82%),linear-gradient(#131c37,#2c3866 60%,#232c55);background-attachment:scroll}.tx{font-size:2.9px;stroke-width:1.1px}#levels small,.note{color:#dde1f0}main{display:flex;flex-direction:column;align-items:stretch;padding:28px 20px 36px;gap:0}.txt{display:contents}.top{order:0}#stage{order:1;height:92vw;max-height:620px;min-height:0;margin:14px 0 0}#levels{order:2;margin-top:10px}.note{order:3}h1{margin-bottom:12px}.lead{font-size:19px;margin-bottom:20px}.go{width:100%;justify-content:center}}
+@media(min-width:901px) and (max-height:760px){h1{font-size:54px;margin-bottom:12px}.lead{font-size:18px;margin-bottom:20px}.go{min-height:52px}#levels{margin-top:24px}#levels button{padding-top:6px;padding-bottom:4px}.note{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<main>
+ <div class="txt">
+  <div class="top">
+   <h1>Ganga Nilayam</h1>
+   <p class="lead">Walk through our home before it is finished. Every room, both floors, and the terrace.</p>
+   <a class="go" href="index.html">Step inside <svg width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h19M14 2l7 7-7 7"/></svg></a>
+  </div>
+  <ul id="levels" aria-label="Look into a floor">
+   <li><button data-l="3" aria-pressed="false">Terrace<small><span>A tin-roofed sit-out, solar panels and a wash area</span></small></button></li>
+   <li><button data-l="2" aria-pressed="false">Second floor<small><span>Two bedrooms, living, dining and kitchen, with a front room and its own balcony</span></small></button></li>
+   <li><button data-l="1" aria-pressed="false">First floor<small><span>The same layout, with an open porch in front</span></small></button></li>
+   <li><button data-l="0" aria-pressed="false">Ground floor<small><span>Parking, the lift and the watchman’s room</span></small></button></li>
+  </ul>
+  <p class="note">The 3D view needs an internet connection. This is a concept model, so some sizes are estimates.</p>
+ </div>
+ <div id="stage"><svg id="house" viewBox="-17 -53 103 103" role="img" aria-label="A model of the house at dusk. Pick a floor to lift the roof and look inside."><g id="zoom"></g></svg></div>
+</main>
+<script>
+const D = {"WALLS":[[1,1,1.75,42,[[11.8,14.8,3,7,"win"],[19.25,21.25,5,7,"win"],[25.25,31.25,3,7,"win"],[36.25,39.25,3,7,"win"]]],[1.75,1,19.1,1.75,[[9.25,12.25,3,7,"win"],[15.75,17.75,5,7,"win"]]],[22,1,23.5,1.75,[]],[12.25,1.75,12.6,18.1,[[15,17.6,0,7,"door"]]],[9.25,14.4,12.25,14.75,[[9.35,12.15,0,7,"door"]]],[8.87,14.4,9.25,23.25,[]],[1.75,17.75,8.87,18.1,[[6.5,8.75,0,7,"door"]]],[1.75,22.9,8.87,23.25,[]],[12.6,5.8,23.1,6.1,[[16.4,18.65,0,7,"door"],[19.1,20.6,1,7,"win"],[20.75,23.05,0,7,"door"]]],[18.75,1.75,19.1,5.8,[]],[23.1,1.75,23.5,17.75,[]],[12.6,17.75,17.6,18.1,[]],[13.25,18.1,13.6,23.25,[[20.4,22.8,0,7,"door"]]],[13.6,22.9,17.6,23.25,[]],[23.4,23.25,24.1,42.65,[[24.3,27.3,3,7,"win"],[36,39,0,7,"door"]]],[9.97,32.25,10.4,46,[]],[1.75,41.26,9.97,42,[[7.1,9.55,0,7,"door"]]],[10.4,42.24,23.4,42.65,[[13.85,19.9,0,7,"slide"]]]],"ROOM2":[[0.93,47.5,1.75,57.5,[[49.6,52.3,2.4,7.5,"win"]]],[1.75,47.1,23.8,47.5,[]],[23.4,47.5,23.8,53,[[48.2,50.9,0,7,"door"]]],[1.75,57.05,20,57.53,[[14,18.2,2.4,7.2,"win"]]],[20.4,52.6,23.4,53,[[20.6,23.2,0,7,"door"]]],[20,52.6,20.4,57.53,[]],[23.8,52.6,28.15,53,[]]],"SHAFT":[[17.6,17.75,24.1,18.5,[]],[17.6,22.5,24.1,23.25,[]],[17.6,18.5,18.35,22.5,[]],[23.4,18.5,24.1,22.5,[[18.9,22.1,0,7,"door"]]]],"COLUMNS":[[1,1,1.75,2.5],[1,17,1.75,18.5],[1,22.5,1.75,24],[1,40.5,1.75,42],[12.25,1,13.75,1.75],[22,1,23.5,1.75],[9.62,40.5,10.4,42],[27.72,40.5,28.5,42],[1,46,1.75,47.5],[27.72,46,28.5,47.5],[1,56,1.75,57.5],[27.72,56,28.5,57.5]],"WATCH_AT":[[13.85,1,14.6,13,[[7.6,11,4.9,7.5,"win"]]],[14.6,1,23.35,1.75,[]],[22.85,1.75,23.35,13,[]],[14.6,12.5,22.85,13,[[19.85,22.549999999999997,0,7,"door"]]],[8.35,1,8.85,6.5,[[2.6,4,6.4,7.8,"win"]]],[8.85,1,13.85,1.75,[]],[8.85,6,13.85,6.5,[[10.6,13,0,7,"door"]]]],"END":57.5};
+const FL = 10.5;
+// A real perspective camera, so the far (west) end looks smaller than the near (east) end. A parallel view made the
+// far end look taller and the house look tilted. Eye and aim are in feet, zoom is drawing units per unit of slope.
+// Every eye must stay south, east and above everything drawn: paint() and draw() rely on that, and it means the
+// back-to-front order never changes, so moving the camera only moves points.
+const HOME = { eye: [-95, 88, 150], aim: [12, 13, 34], zoom: 192, mid: [33, 1] };
+const LOOK = l => l === 3 ? { eye: [-88, 122, 140], aim: [13, 20, 32], zoom: 192, mid: [34, 0] } : { eye: [-60, l * FL + 138, 116], aim: [13.5, l * FL, 30], zoom: 200, mid: [34.5, -7 + l * 2] };
+const unit = v => { const d = Math.hypot(...v); return v.map(a => a / d); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+let LY = 0; const P = []; // height of the storey being drawn; the 3D points of every shape, by number
+const keep = pts => `data-p="${P.push(pts.map(([x, y, z]) => [x, y + LY, z])) - 1}"`;
+const poly = (p, f, c = '') => `<polygon ${keep(p)} fill="${f}" stroke="${f}" stroke-width=".1" stroke-linejoin="round"${c}/>`;
+const dotAt = (tag, p, rx, ry, more) => `<${tag} ${keep([p])} data-r="${rx},${ry}" ${more}/>`; // sizes in feet
+const tone = (h, k) => '#' + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(h.substr(i, 2), 16) * k[(i - 1) / 2]))).toString(16).padStart(2, '0')).join('');
+const TOP = [1, 1, 1], SOUTH = [.86, .8, .8], EAST = [.62, .6, .72]; // dusk: warm on the south side, cool on the east
+const WALL = '#f3e8d6', COL = '#d9cbb6', TERRA = '#c8683f', WOOD = '#a56f43', DARK = '#39415c';
+const box = (x0, z0, x1, z1, y0, y1, c = WALL, k = '', hide = '') => ({ x0, z0, x1, z1, y0, y1, c, k, hide }); // hide: faces covered by a neighbour, 's' south, 'e' east
+const draw = b => { const g = b.k ? ` class="${b.k}"` : '', f = t => b.k ? 'none' : tone(b.c, t), fill = (p, t) => b.k ? `<polygon${g} ${keep(p)}/>` : poly(p, f(t));
+  return fill([[b.x0, b.y1, b.z0], [b.x1, b.y1, b.z0], [b.x1, b.y1, b.z1], [b.x0, b.y1, b.z1]], TOP) + (b.hide.includes('s') ? '' : fill([[b.x0, b.y0, b.z0], [b.x0, b.y1, b.z0], [b.x0, b.y1, b.z1], [b.x0, b.y0, b.z1]], SOUTH)) + (b.hide.includes('e') ? '' : fill([[b.x0, b.y0, b.z1], [b.x0, b.y1, b.z1], [b.x1, b.y1, b.z1], [b.x1, b.y0, b.z1]], EAST)); };
+// back to front: a box is behind another when it is wholly farther north, farther west, or lower
+function paint(list) {
+  const e = .01, behind = (a, b) => a.y1 <= b.y0 + e || a.x0 >= b.x1 - e || a.z1 <= b.z0 + e, left = list.slice(); let out = '';
+  while (left.length) { let i = left.findIndex((a, n) => left.every((b, m) => n === m || behind(a, b) || !behind(b, a) )); if (i < 0) i = 0; out += draw(left.splice(i, 1)[0]); }
+  return out;
+}
+const cut = (b, lo, hi) => b.y1 <= lo || b.y0 >= hi ? [] : [{ ...b, y0: Math.max(lo, b.y0), y1: Math.min(hi, b.y1) }];
+function wall([x0, z0, x1, z1, ops], top = 10) {
+  const v = z1 - z0 > x1 - x0, seg = (a, b, y0, y1, c = WALL, k = '', hide = v ? 'e' : 's') => v ? box(x0, a, x1, b, y0, y1, c, k, hide) : box(a, z0, b, z1, y0, y1, c, k, hide), out = []; let at = v ? z0 : x0, last = '';
+  for (const [a, b, lo, hi, kind] of [...ops].sort((p, q) => p[0] - q[0])) { out.push(seg(at, a, 0, top, WALL, '', v ? (kind === 'win' ? 'e' : '') : last === 'win' ? 's' : '')); if (lo) out.push(seg(a, b, 0, lo)); if (hi < top) out.push(seg(a, b, hi, top)); if (kind === 'win') out.push(seg(a, b, lo, hi, '', 'glass')); at = b; last = kind; }
+  out.push(seg(at, v ? z1 : x1, 0, top, WALL, '', !v && last === 'win' ? 's' : '')); return out;
+}
+const slab = (c = '#e6dac6') => [box(.8, .8, 28.7, D.END, -.5, 0, TERRA)].map(b => draw(b) + poly([[1, 0, 1], [28.5, 0, 1], [28.5, 0, D.END - .2], [1, 0, D.END - .2]], c)).join('');
+const patch = ([x0, z0, x1, z1], c) => poly([[x0, .01, z0], [x1, .01, z0], [x1, .01, z1], [x0, .01, z1]], c);
+const cols = top => D.COLUMNS.map(([a, b, c, d]) => box(a, b, c, d, 0, top, COL));
+// columns stand inside the wall lines: take them out of the walls so that no two boxes share space
+const clear = list => list.flatMap(b => D.COLUMNS.reduce((left, [x0, z0, x1, z1]) => left.flatMap(p => {
+  if (p.x0 >= x1 || p.x1 <= x0 || p.z0 >= z1 || p.z1 <= z0) return [p];
+  const v = p.z1 - p.z0 > p.x1 - p.x0, [a, b, c, d] = v ? ['z0', 'z1', z0, z1] : ['x0', 'x1', x0, x1];
+  return [{ ...p, [b]: c }, { ...p, [a]: d }].filter(q => q[b] - q[a] > .02);
+}), [b]));
+const lift = D.SHAFT.flatMap(w => wall(w));
+const stairs = []; for (let i = 0; i < 9; i++) { const z = 13.05 - i * .917; stairs.push(box(23.6, z - .917, 25.8, z, 0, .5 + i * .5, '#cdbfa9'), box(26, 4.8 + i * .917, 28.4, 5.717 + i * .917, 5 + i * .5, 5.5 + i * .5, '#cdbfa9')); } stairs.push(box(23.6, 1.2, 28.4, 4.8, 4.5, 5, '#cdbfa9'));
+const low = [box(1, 47.5, 1.4, 56, 0, 3), box(1.75, D.END - .4, 27.72, D.END, 0, 3), box(28.1, 23.25, 28.5, 40.5, 0, 3), box(28.1, 42, 28.5, 46, 0, 3), box(28.1, 47.5, 28.5, 56, 0, 3)];
+const rooms = [[[1.75, 1.75, 12.25, 17.75], '#c99a6b'], [[12.6, 6.1, 23.1, 17.75], '#c99a6b'], [[10.4, 23.25, 23.4, 42.24], '#f0dfc0'], [[1.75, 23.25, 10.4, 41.26], '#e9d3b1'], [[1.75, 18.1, 8.87, 22.9], '#8fb9bd'], [[12.6, 1.75, 18.75, 5.8], '#8fb9bd'], [[13.6, 18.1, 17.6, 22.9], '#8fb9bd']];
+const stuff = [box(2, 4.5, 8.4, 9.5, 0, 1.9, '#4a6893'), box(2, 5, 3.3, 9, 1.9, 2.3, '#ffffff'), box(16.4, 8.6, 22.9, 13.4, 0, 1.9, '#c8683f'), box(21.6, 9, 22.8, 13, 1.9, 2.3, '#ffffff'),
+  box(20.6, 27.5, 23.2, 34.5, 0, 2, '#2f6b70'), box(15.6, 29, 18, 33, 0, 1.3, WOOD), box(4, 25.6, 7, 30.2, 0, 2.4, WOOD), box(1.8, 33, 3.9, 41, 0, 2.8, '#4b5570'), box(3.9, 39, 7, 41.1, 0, 2.8, '#4b5570')];
+const home = (extra, more = () => '') => ({ floor: () => slab() + rooms.map(r => patch(...r)).join('') + more(), parts: [...clear([...D.WALLS.flatMap(w => wall(w)), ...extra]), ...cols(10), ...lift, ...stairs, ...stuff] });
+const car = (x, z, c) => [box(x - 2.7, z - 6.4, x + 2.7, z + 6.4, .7, 2.7, c), box(x - 2.4, z - 3.6, x + 2.4, z + 3, 2.7, 4.6, '#2b3553')];
+const LV = [
+  { floor: () => poly([[0, 0, 0], [30, 0, 0], [30, 0, D.END], [0, 0, D.END]], '#b3a895'), parts: [...cols(10), ...lift, ...stairs, ...D.WATCH_AT.flatMap(w => wall(w)), ...car(5.9, 34, '#e9ecee'), ...car(14.4, 34, '#3f6596'), ...car(5.7, 16, '#b34a3c'), box(-.6, 0, 0, D.END + 1, 0, 3.4, WALL), box(-.6, D.END + .4, 12, D.END + 1, 0, 3.4, WALL)] },
+  home(low),
+  home([...D.ROOM2.flatMap(w => wall(w)), box(20, D.END - .4, 27.72, D.END, 0, 3), ...low.slice(2, 4), box(28.1, 47.5, 28.5, 56, 0, 3), box(2, 52.6, 8.4, 56.7, 0, 1.9, '#4a6893'), box(2, 53, 3.3, 56.3, 1.9, 2.3, '#ffffff'), box(6.2, 47.6, 12.2, 49.5, 0, 7.6, WOOD), box(11.2, 55.1, 15.6, 57, 0, 2.5, '#7a4a2e')], () => patch([1.75, 47.5, 20, 57.05], '#c99a6b') + patch([20, 47.5, 23.4, 52.6], '#c99a6b')),
+  { floor: () => slab('#d9cdb9'), parts: [box(1, 1, 1.5, D.END, 0, 3), box(1.5, D.END - .5, 28, D.END, 0, 3), box(28, 1, 28.5, D.END, 0, 3), box(1.5, 1, 28, 1.5, 0, 3), box(17.6, 17.75, 24.1, 23.25, 0, 8.4), box(3.4, 3.4, 7.6, 7.6, 0, 5, '#2b3048'),
+    ...[[12.8, 6.6], [17.2, 13.1], [22.9, 13.1], [12.8, 1.9]].map(([x, z]) => box(x, z, x + .3, z + .3, 0, 7.6, DARK)), box(21.4, 2, 23, 12.6, 0, 1.6, '#4a5168'), box(12.5, .8, 17.4, 7, 7.6, 7.9, '#bcc6d2'), box(17.4, .8, 23.4, 13.5, 7.6, 7.9, '#bcc6d2'),
+    ...[0, 1, 2].map(i => box(18, 1.4 + i * 4, 22.8, 5 + i * 4, 7.9, 8.15, '#27477f')), box(12.9, 1.4, 16.9, 6.4, 7.9, 8.15, '#27477f'), box(23.5, 52.2, 27.8, 52.5, 0, .5, '#5b9aa0'), box(23.5, 52.5, 23.8, 56.8, 0, .5, '#5b9aa0')] },
+];
+const T = (t, x, z, y = 3) => { return `<text ${keep([[x, y, z]])}>${t}</text>`; };
+const base = [['Bedroom 1', 6.4, 9.4], ['Bedroom 2', 18.2, 10.6], ['Living', 17.6, 33], ['Dining', 6.4, 27.6], ['Kitchen', 5.8, 37.4], ['Corridor', 26, 33]];
+const NAMES = [[['Parking', 20, 44], ['Watchman’s room', 18.6, 7], ['Lift', 20.8, 20.5, 6]], [...base, ['Porch', 14.5, 52]], [...base, ['Front room', 11, 52.4, 4], ['Balcony', 24.3, 55, 4]], [['Sit-out', 18, 7, 10.5], ['Wash area', 24, 54, 4]]];
+
+// the base of the model: road, empty plot, street light
+let svg = '<defs><radialGradient id="pool"><stop stop-color="#eaf1ff" stop-opacity=".55"/><stop offset="1" stop-color="#eaf1ff" stop-opacity="0"/></radialGradient><radialGradient id="warm"><stop stop-color="#ffd27f" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eaf1ff" stop-opacity=".5"/><stop offset="1" stop-color="#eaf1ff" stop-opacity="0"/></linearGradient></defs>';
+svg += draw(box(-16, -2, 32, 71, -2.2, -.05, '#8d8399')) + poly([[-16, 0, -2], [-1, 0, -2], [-1, 0, 59], [-16, 0, 59]], '#9b8a6c') + poly([[-16, 0, 59], [32, 0, 59], [32, 0, 68], [-16, 0, 68]], '#565a70') + poly([[-16, 0, 68], [32, 0, 68], [32, 0, 71], [-16, 0, 71]], '#a79c9c');
+for (const [x, z, r] of [[-12, 6, 1], [-6, 12, .8], [-13, 22, .9], [-5, 30, 1.1], [-11, 38, .8], [-4, 47, .9], [-13, 52, 1]]) svg += dotAt('ellipse', [x, .5, z], r * 1.5, r * .95, 'fill="#7c8a55"');
+svg += dotAt('ellipse', [-4, 0, 63.5], 15.5, 7.4, 'class="glow" fill="url(#pool)"');
+let tags = '';
+LV.forEach((l, i) => {
+  LY = i * FL; const half = i < 3 ? [[0, 5], [5, 10]] : [[0, 99]];
+  half.forEach(([lo, hi], h) => {
+    svg += `<g class="lv" data-i="${i}" data-o="${i * 2 + h}">${h ? '' : l.floor()}${paint(l.parts.flatMap(b => cut(b, lo, hi)))}`;
+    if (i === 3) svg += dotAt('ellipse', [20.3, 6.8, 10.4], 6, 6, 'class="glow" fill="url(#warm)"');
+    svg += '</g>'; if (!h) tags += `<g class="tx" data-t="${i}">${NAMES[i].map(n => T(...n)).join('')}</g>`;
+  });
+});
+LY = 0;
+{ const line = (p, more) => `<polyline ${keep(p)} fill="none" stroke-linejoin="round" stroke-linecap="round" ${more}/>`; // street light, always nearest the viewer
+  svg += `<g pointer-events="none"><polygon class="glow" ${keep([[2.6, 22.6, 65.3], [-14, 0, 62], [4, 0, 69]])} fill="url(#cone)"/>${line([[6, 0, 68.3], [6, 21.6, 68.3], [5.1, 22.75, 67.5], [3, 22.95, 65.7]], 'stroke="#c6cde0" stroke-width=".5"')}${line([[3.4, 22.8, 66], [1.8, 22.8, 64.6]], 'stroke="#eef3ff" stroke-width=".85"')}${dotAt('ellipse', [2.6, 22.6, 65.3], 4.8, 4.8, 'class="glow" fill="url(#pool)"')}</g>`; }
+const zoom = document.getElementById('zoom'); zoom.innerHTML = svg + tags;
+
+// camera: put every stored point on the picture
+const shapes = [...zoom.querySelectorAll('[data-p]')].map(el => ({ el, pts: P[el.dataset.p], r: el.dataset.r ? el.dataset.r.split(',').map(Number) : null }));
+let view = HOME, moving = 0;
+function show(v) {
+  view = v; const fwd = unit(v.aim.map((a, i) => a - v.eye[i])), right = unit(cross(fwd, [0, 1, 0])), up = cross(right, fwd), n = a => a.toFixed(2);
+  const spot = p => { const d = p.map((a, i) => a - v.eye[i]), k = v.zoom / dot(d, fwd); return [v.mid[0] + dot(d, right) * k, v.mid[1] - dot(d, up) * k, k]; };
+  for (const { el, pts, r } of shapes) {
+    if (pts.length > 1) { el.setAttribute('points', pts.map(p => { const [a, b] = spot(p); return n(a) + ',' + n(b); }).join(' ')); continue; }
+    const [a, b, k] = spot(pts[0]); el.setAttribute(r ? 'cx' : 'x', n(a)); el.setAttribute(r ? 'cy' : 'y', n(b)); if (r) { el.setAttribute('rx', n(r[0] * k)); el.setAttribute('ry', n(r[1] * k)); }
+  }
+}
+function go(to) {
+  cancelAnimationFrame(moving); if (calm) return show(to);
+  const from = view, t0 = performance.now(), mix = (a, b, t) => Array.isArray(a) ? a.map((q, i) => q + (b[i] - q) * t) : a + (b - a) * t;
+  const step = now => { const t = Math.min(1, Math.max(0, (now - t0) / 850)), e = t * t * (3 - 2 * t); show(Object.fromEntries(Object.keys(to).map(k => [k, mix(from[k], to[k], e)]))); if (t < 1) moving = requestAnimationFrame(step); };
+  moving = requestAnimationFrame(step);
+}
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+show(HOME);
+
+const parts = [...zoom.querySelectorAll('.lv')], btns = [...document.querySelectorAll('#levels button')]; let sel = null;
+function pick(l) {
+  sel = l === sel ? null : l; const limit = sel === null || sel === 3 ? 99 : sel * 2;
+  for (const g of parts) { const off = +g.dataset.o > limit; g.classList.toggle('up', off); g.style.transform = off ? `translateY(${-14 - (+g.dataset.o - limit) * 3}px)` : ''; g.style.transitionDelay = '0s'; }
+  for (const t of zoom.querySelectorAll('.tx')) t.classList.toggle('on', +t.dataset.t === sel);
+  for (const b of btns) b.setAttribute('aria-pressed', +b.dataset.l === sel);
+  go(sel === null ? HOME : LOOK(sel));
+}
+btns.forEach(b => b.onclick = () => pick(+b.dataset.l)); parts.forEach(g => g.onclick = () => pick(+g.dataset.i));
+addEventListener('keydown', e => { if (e.key === 'Escape' && sel !== null) pick(sel); });
+
+// opening: the storeys settle into place, then the lights come on
+if (calm) zoom.classList.add('lit'); else {
+  parts.forEach((g, i) => { g.style.transition = 'none'; g.style.transform = `translateY(${-10 - i * 5}px)`; g.style.opacity = 0; }); zoom.getBoundingClientRect();
+  parts.forEach((g, i) => { g.style.transition = ''; g.style.transitionDelay = i * .13 + 's'; g.style.transform = ''; g.style.opacity = ''; });
+  [...zoom.querySelectorAll('.glass')].forEach((g, i) => g.style.transitionDelay = (i * 7 % 23) * .07 + 's'); setTimeout(() => zoom.classList.add('lit'), 1500);
+}
+document.querySelector('.go').addEventListener('click', e => { if (calm || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); document.body.classList.add('in'); setTimeout(() => location.href = 'index.html', 720); });
+addEventListener('pageshow', e => { if (e.persisted) document.body.classList.remove('in'); });
+</script>
+</body>
+</html>
