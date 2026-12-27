@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Ganga Nilayam walkthrough</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--p:light-dark(#fffdf8,#17272a);--ink:light-dark(#142d31,#f3efe4);--mut:light-dark(#50666a,#a9babb);--line:light-dark(#d8d6cb,#35494c);--on:light-dark(#12494f,#f0b43c);--onink:light-dark(#fff,#17272a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#bcd6dc;color:var(--ink);font:16px/1.35 Mukta,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+button{font:500 15px/1.2 Mukta,system-ui,sans-serif;color:inherit;background:none;border:0;min-height:44px;padding:0 14px;border-radius:9px;cursor:pointer;white-space:nowrap}
+button:focus-visible,canvas:focus-visible{outline:3px solid #f0b43c;outline-offset:-3px}
+button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:move}
+body.hand canvas{cursor:grab}
+.card{position:fixed;background:var(--p);border-radius:14px;box-shadow:0 6px 24px #0b20242e}
+[hidden]{display:none!important}
+#head{left:max(16px,env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));padding:12px 18px 13px;max-width:min(330px,calc(100vw - 170px))}
+h1{font-size:15px;font-weight:500;margin:0;color:var(--mut)}
+#room{font-size:27px;font-weight:700;line-height:1.1;margin:2px 0}
+#size{font-size:15px;color:var(--mut)}
+#map{right:max(16px,env(safe-area-inset-right,0px));top:calc(16px + env(safe-area-inset-top,0px));padding:8px;width:172px}
+#map svg{display:block;width:100%;max-height:34vh;cursor:pointer;touch-action:manipulation}
+#map p{margin:4px 2px 0;font-size:13px;text-align:center;color:var(--mut)}
+#map{z-index:3;touch-action:none}#mapbar{display:flex;justify-content:space-between;gap:2px;margin-bottom:5px}#mapbar button{min-height:36px;padding:0 8px;font-size:14px}#grip{cursor:grab;touch-action:none;display:flex;align-items:center;gap:7px}#map.moving,#map.moving *{cursor:grabbing}#grip i{width:10px;height:16px;background:radial-gradient(circle,currentColor 1.4px,transparent 1.7px) 0 0/5px 5.3px}#map.folded svg,#map.folded #lvl{display:none}
+#zoom{right:max(16px,env(safe-area-inset-right,0px));bottom:calc(150px + env(safe-area-inset-bottom,0px));padding:4px;display:grid;grid-template-columns:44px 44px;gap:2px}@media(max-width:620px) and (pointer:fine){#zoom{bottom:222px}}#zoom button{display:grid;place-items:center;width:44px;padding:0;font-size:24px;line-height:1;touch-action:none}#zoom button:active{background:var(--on);color:var(--onink)}
+#floors{display:grid;grid-template-columns:repeat(3,auto);gap:2px;margin-top:5px}#floors button{padding:0 2px;min-height:40px;font-size:13px}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#labels button{position:absolute;left:0;top:0;min-height:32px;padding:3px 11px;font-size:14px;background:var(--p);color:var(--ink);border-radius:20px;pointer-events:auto;box-shadow:0 2px 8px #0b202440}
+#labels button.me{background:#f0b43c;color:#17272a}
+#hint{left:50%;transform:translateX(-50%);bottom:148px;padding:9px 16px;font-size:15px;width:max-content;max-width:min(560px,calc(100vw - 32px));text-align:center}
+@media(pointer:coarse){#hint{bottom:272px}}
+#lift{left:50%;top:46%;transform:translate(-50%,-50%);padding:10px;display:flex;gap:6px;align-items:center}
+#stick{position:fixed;left:22px;bottom:150px;width:108px;height:108px;border-radius:50%;background:#fff6;border:2px solid #fffb;touch-action:none}
+#stick i{position:absolute;left:32px;top:32px;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0005}
+#bar{left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(980px,calc(100vw - 32px));padding:7px}
+#rooms{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+#rooms button{flex:none}
+#opts{display:flex;gap:4px;justify-content:space-between;overflow-x:auto;scrollbar-width:thin}
+@media(max-width:1000px){#opts button{padding:0 8px}}
+#opts div{display:flex;flex:none;gap:2px}
+@media(max-width:620px){#map{width:142px;padding:5px}#head{max-width:calc(100vw - 184px)}#head{padding:9px 13px}#room{font-size:21px}#size{font-size:14px}button{padding:0 11px}#labels button{font-size:13px;padding:2px 8px;min-height:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="3D view of the house. Drag to look, W A S D or arrow keys to walk."></canvas>
+<header id="head" class="card"><h1>Ganga Nilayam</h1><div id="room" aria-live="polite">Loading the house…</div><div id="size">Two 2 BHK floors over open parking</div></header>
+<div id="map" class="card"><div id="mapbar"><button id="grip" aria-label="Move the plan: drag it, or use the arrow keys" title="Drag to move. Double-click to put it back."><i aria-hidden="true"></i>Move</button><button id="fold" aria-expanded="true" aria-controls="plan">Hide</button></div><svg id="plan" viewBox="-0.5 -0.5 31 58.5" role="img" aria-label="Mini plan. Click a spot to go there."></svg><p id="lvl">First floor</p><div id="floors" role="group" aria-label="Floor"><button data-f="0" aria-pressed="false">Ground</button><button data-f="1" aria-pressed="true">First</button><button data-f="2" aria-pressed="false">Second</button></div></div>
+<div id="labels"></div>
+<div id="zoom" class="card" role="group" aria-label="Move and zoom"><button id="hand" aria-pressed="false" aria-label="Hand: drag to slide the view" title="Hand: drag to slide the view"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5a1.5 1.5 0 0 1 3 0V11m0-5a1.5 1.5 0 0 1 3 0v6m0-3a1.5 1.5 0 0 1 3 0v5.5A6.5 6.5 0 0 1 13.500 21h-1a6.500 6.500 0 0 1-5-2.400L4 14.300a1.500 1.500 0 0 1 2.300-1.900L8 14"/></svg></button><button data-z="-1" aria-label="Zoom in" title="Zoom in">+</button><button id="recentre" aria-label="Reset this view" title="Reset this view"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.200" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button data-z="1" aria-label="Zoom out" title="Zoom out">−</button></div>
+<div id="hint" class="card" hidden></div>
+<div id="lift" class="card" hidden><span style="padding:0 8px">Lift to</span><button data-l="0">Parking</button><button data-l="1">First floor</button><button data-l="2">Second floor</button></div>
+<div id="stick" hidden aria-hidden="true"><i></i></div>
+<nav id="bar" class="card" aria-label="Views and rooms"><div id="rooms"></div>
+<div id="opts"><div id="modes"><button data-m="site" aria-pressed="true">Surroundings</button><button data-m="full" aria-pressed="false">Whole building</button><button data-m="cut" aria-pressed="false">Cutaway</button><button data-m="walk" aria-pressed="false">Walk inside</button></div>
+<div><button id="tour" aria-pressed="false">Guided tour</button></div>
+<div id="times"><button data-t="morning" aria-pressed="true">Morning</button><button data-t="afternoon" aria-pressed="false">Afternoon</button><button data-t="evening" aria-pressed="false">Evening</button><button data-t="night" aria-pressed="false">Night</button></div></div></nav>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+<script src="plan.js"></script>
+<script src="kit.js"></script>
+<script src="house.js"></script>
+<script src="furniture.js"></script>
+<script src="floors.js"></script>
+<script src="upper.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
