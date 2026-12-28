@@ -19,7 +19,7 @@ This is a concept model. Some sizes are estimates, and nothing in it is a struct
 | Walk | W A S D, arrow keys, or click the floor | Pad, or tap the floor |
 | Jump to a room | Room buttons or the mini plan | Same |
 
-The bar at the bottom switches between surroundings, whole building, cutaway and walking, and between morning, afternoon, evening and night. There is also a guided tour.
+The bar at the bottom switches between surroundings, whole building, cutaway and walking, and between morning, afternoon, evening, night and a rainy day. There is also a guided tour, from the parking through both floors to the terrace.
 
 ## Change it
 
